@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { store, useOfficeStore, OfficeState } from './store';
+import { Office3DScene } from './components/Office3D';
 import type { Agent, Project, Task, Approval, Message, OfficeInfo, CreateAgentInput, CreateTaskInput, CreateApprovalInput, CreateProjectInput } from './types';
 
 // ---------------------------------------------------------------
@@ -76,7 +77,7 @@ function formatTime(ts: number | null | undefined) {
 function AssignmentModal({ open, onClose, onConfirm, seats, agents }: { open: boolean; onClose: () => void; onConfirm: (vals: any) => void; seats: string[]; agents: Agent[] }) {
   const [name, setName] = useState('');
   const [role, setRole] = useState('Engineer');
-  const [model, setModel] = useState('claude-3-5-sonnet');
+  const [model, setModel] = useState('sonnet-3-5');
   const [specialty, setSpecialty] = useState('backend');
   const [provider, setProvider] = useState('local');
   const [avatar, setAvatar] = useState('🤖');
@@ -111,7 +112,7 @@ function AssignmentModal({ open, onClose, onConfirm, seats, agents }: { open: bo
           </div>
           <div className="form-field">
             <label>Model</label>
-            <Select value={model} onChange={e => setModel(e.target.value)} options={['claude-3-5-sonnet', 'gpt-4o', 'codellama', 'local-llm'].map(m => ({ label: m, value: m }))} />
+            <Select value={model} onChange={e => setModel(e.target.value)} options={['sonnet-3-5', 'gpt-4o', 'codellama', 'local-llm'].map(m => ({ label: m, value: m }))} />
           </div>
           <div className="form-field">
             <label>Specialty</label>
@@ -191,7 +192,7 @@ function WorkstationInspector({ agent, onUpdate, onDelete }: { agent: Agent | nu
         </div>
         <div className="form-field">
           <label>Model</label>
-          <Select value={fields.model} onChange={e => setFields({ ...fields, model: e.target.value })} options={['claude-3-5-sonnet', 'gpt-4o', 'codellama', 'local-llm'].map(m => ({ label: m, value: m }))} />
+          <Select value={fields.model} onChange={e => setFields({ ...fields, model: e.target.value })} options={['sonnet-3-5', 'gpt-4o', 'codellama', 'local-llm'].map(m => ({ label: m, value: m }))} />
         </div>
         <div className="form-field">
           <label>Specialty</label>
@@ -467,15 +468,16 @@ function BreakRoom() {
 // ---------------------------------------------------------------
 // App shell
 // ---------------------------------------------------------------
-type View = 'floor' | 'approvals' | 'tasks' | 'break';
+type View = '3d' | 'floor' | 'approvals' | 'tasks' | 'break';
 
 export default function App() {
   const { state, ...actions } = useOfficeStore();
   const office = state.officeInfo;
   const officeId = state.officeId;
 
-  const [view, setView] = useState<View>('floor');
+  const [view, setView] = useState<View>('3d');
   const [newOffice, setNewOffice] = useState(false);
+  const [agentCount, setAgentCount] = useState(4);
 
   const onCreateAgent = useCallback(async (input: CreateAgentInput) => {
     try { await actions.createAgent(input); } catch (e) { alert(String(e)); }
@@ -531,11 +533,16 @@ export default function App() {
         <aside className="sidebar">
           <div className="sidebar-nav">
             <nav>
-              <button className={`nav-item ${view === 'floor' ? 'active' : ''}`} onClick={() => setView('floor')}>Office Floor</button>
+              <button className={`nav-item ${view === '3d' ? 'active' : ''}`} onClick={() => setView('3d')}>3D Office</button>
+              <button className={`nav-item ${view === 'floor' ? 'active' : ''}`} onClick={() => setView('floor')}>Floor Plan</button>
               <button className={`nav-item ${view === 'approvals' ? 'active' : ''}`} onClick={() => setView('approvals')}>CEO Approvals</button>
               <button className={`nav-item ${view === 'tasks' ? 'active' : ''}`} onClick={() => setView('tasks')}>Task Board</button>
               <button className={`nav-item ${view === 'break' ? 'active' : ''}`} onClick={() => setView('break')}>Break Room</button>
             </nav>
+            <div className="agent-count-control">
+              <label>Workers: {agentCount}</label>
+              <input type="range" min={1} max={8} value={agentCount} onChange={e => setAgentCount(Number(e.target.value))} />
+            </div>
           </div>
           <div className="sidebar-stats">
             <div className="stat"><div className="stat-value">{state.agents.length}</div><div className="stat-label">Agents</div></div>
@@ -545,6 +552,7 @@ export default function App() {
           </div>
         </aside>
         <main className="main-panel">
+          {view === '3d' && <div className="office-3d-container"><Office3DScene agentCount={agentCount} /></div>}
           {view === 'floor' && <OfficeCanvas agents={state.agents} onCreateAgent={onCreateAgent} onUpdateAgent={onUpdateAgent} onDeleteAgent={onDeleteAgent} office={office} />}
           {view === 'approvals' && <ApprovalGate approvals={state.approvals} officeId={officeId} onDecide={onDecideApproval} onCreate={onCreateApproval} />}
           {view === 'tasks' && <TaskBoard tasks={state.tasks} agents={state.agents} projectId={projectId} onCreateTask={onCreateTask} onUpdateTask={onUpdateTask} />}

@@ -131,16 +131,16 @@ export interface OfficeInfo {
 }
 
 export const SPECIALTY_PRESETS = [
-  { label: 'CEO / Strategy', value: 'ceo_strategy', models: ['claude-3-5-sonnet', 'gpt-4o'] },
-  { label: 'Backend Engineer', value: 'backend', models: ['claude-3-5-sonnet', 'gpt-4o', 'codellama'] },
-  { label: 'Frontend Engineer', value: 'frontend', models: ['claude-3-5-sonnet', 'gpt-4o'] },
-  { label: 'DevOps / Infra', value: 'devops', models: ['claude-3-5-sonnet', 'gpt-4o'] },
-  { label: 'QA / Testing', value: 'qa', models: ['claude-3-5-sonnet', 'gpt-4o'] },
-  { label: 'Product Manager', value: 'product', models: ['claude-3-5-sonnet', 'gpt-4o'] },
-  { label: 'Security Review', value: 'security', models: ['claude-3-5-sonnet', 'gpt-4o'] },
+  { label: 'CEO / Strategy', value: 'ceo_strategy', models: ['sonnet-3-5', 'gpt-4o'] },
+  { label: 'Backend Engineer', value: 'backend', models: ['sonnet-3-5', 'gpt-4o', 'codellama'] },
+  { label: 'Frontend Engineer', value: 'frontend', models: ['sonnet-3-5', 'gpt-4o'] },
+  { label: 'DevOps / Infra', value: 'devops', models: ['sonnet-3-5', 'gpt-4o'] },
+  { label: 'QA / Testing', value: 'qa', models: ['sonnet-3-5', 'gpt-4o'] },
+  { label: 'Product Manager', value: 'product', models: ['sonnet-3-5', 'gpt-4o'] },
+  { label: 'Security Review', value: 'security', models: ['sonnet-3-5', 'gpt-4o'] },
 ] as const;
 
-export const MODEL_PRESETS = ['claude-3-5-sonnet', 'gpt-4o', 'codellama', 'local-llm'] as const;
+export const MODEL_PRESETS = ['sonnet-3-5', 'gpt-4o', 'codellama', 'local-llm'] as const;
 
 export const DEFAULT_SEATS = ['PC-01', 'PC-02', 'PC-03', 'PC-04', 'PC-05', 'PC-06', 'PC-07', 'PC-08'];
 

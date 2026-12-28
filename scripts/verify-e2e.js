@@ -32,7 +32,7 @@ const agentId = `agent-${now}`;
 db.prepare(
   `INSERT INTO agents (id, office_id, seat_id, name, role, model, specialty, status, provider, avatar, created_at, updated_at)
    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-).run(agentId, officeId, 'PC-01', 'Maya', 'Backend Engineer', 'claude-3-5-sonnet', 'backend', 'idle', 'local', '🤖', now, now);
+).run(agentId, officeId, 'PC-01', 'Maya', 'Backend Engineer', 'sonnet-3-5', 'backend', 'idle', 'local', '🤖', now, now);
 const agents = db.prepare('SELECT * FROM agents WHERE office_id = ? ORDER BY seat_id').all(officeId);
 check('agent:list returns agent', agents.some(a => a.id === agentId && a.seat_id === 'PC-01'));
 
@@ -123,7 +123,7 @@ check('message:list with threadId', threadMsgs.length === 1);
 db.prepare(
   `INSERT INTO tokens (office_id, agent_id, model, tokens_in, tokens_out, cost_usd, recorded_at)
    VALUES (?, ?, ?, ?, ?, ?, ?)`
-).run(officeId, agentId, 'claude-3-5-sonnet', 1000, 500, 0.015, now);
+).run(officeId, agentId, 'sonnet-3-5', 1000, 500, 0.015, now);
 const summary = db.prepare(
   `SELECT agent_id, model, SUM(tokens_in) as tokens_in, SUM(tokens_out) as tokens_out, SUM(cost_usd) as cost_usd
    FROM tokens WHERE office_id = ? GROUP BY agent_id, model`
