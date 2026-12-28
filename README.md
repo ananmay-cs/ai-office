@@ -1,12 +1,16 @@
 # AI Office
 
+![Banner](https://raw.githubusercontent.com/ananmay-cs/ai-office/master/src/renderer/assets/banner.png)
+
 A desktop application for managing autonomous AI agents in a virtual office environment.
 
-## Overview
+## 🏢 Overview
 
 AI Office provides a visual 3D workspace where AI agents work at desks, collaborate on tasks, and take breaks. As the "CEO," you can assign work, monitor agent activity, and approve tasks before they're executed.
 
-## Features
+![3D Office Screenshot](https://img.shields.io/badge/3D%20Office-Visual%20Workspace-blue?style=for-the-badge)
+
+## ✨ Features
 
 - **3D Office View** — Visualized office scene with animated agents typing, walking to the coffee machine, and taking breaks
 - **Dynamic Agent Count** — Adjust the number of active agents (1-8) via a slider control
@@ -17,18 +21,36 @@ AI Office provides a visual 3D workspace where AI agents work at desks, collabor
 - **Token Tracking** — Monitor cost per agent and per model
 - **Break Room** — Agents can take breaks, grab coffee, or rest
 
-## Technology Stack
+![Features Badge](https://img.shields.io/badge/Features-8%20Major%20Features-critical?style=for-the-badge)
 
-- **Electron** — Desktop application framework
-- **React 18** — User interface library
-- **TypeScript** — Type-safe development
-- **Vite** — Build tool and dev server
-- **Three.js** — 3D graphics rendering
-- **@react-three/fiber** — React renderer for Three.js
-- **@react-three/drei** — Common Three.js helpers
-- **better-sqlite3** — SQLite database library
+## 📊 Architecture
 
-## Getting Started
+```mermaid
+graph TD
+    subgraph Electron Main Process
+        A[Main Process] -->|IPC| B[SQLite DB]
+        A -->|IPC| C[Window Management]
+    end
+    subgraph Renderer React
+        D[React 18] -->|Three.js| E[3D Office Scene]
+        D -->|State| F[Store]
+        F -->|Actions| G[Agent Workers]
+    end
+    style Electron Main fill:#f9f9f9,stroke:#333,stroke-width:1px
+    style Renderer React fill:#e8f5e9,stroke:#333,stroke-width:1px
+```
+
+## 🛠 Technology Stack
+
+![Electron](https://img.shields.io/badge/Electron-333333?style=for-the-badge&logo=electron&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)
+![React Three Fiber](https://img.shields.io/badge/@react-three/fiber-20232A?style=for-the-badge)
+![Better SQLite](https://img.shields.io/badge/better--sqlite3-005555?style=for-the-badge)
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -59,7 +81,7 @@ npm run build
 
 This packages the application into an Electron installer using electron-builder.
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
@@ -72,6 +94,14 @@ src/
 scripts/         # Build and verification scripts
 ```
 
-## License
+## 📄 License
 
 MIT
+
+---
+
+**Built with ❤️ for autonomous AI agent workflow management**
+
+![Last Updated](https://img.shields.io/github/last-update/ananmay-cs/ai-office?style=for-the-badge)
+![Repo Size](https://img.shields.io/github/repo-size/ananmay-cs/ai-office?style=for-the-badge)
+![License](https://img.shields.io/github/license/ananmay-cs/ai-office?style=for-the-badge)
