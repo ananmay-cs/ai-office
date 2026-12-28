@@ -1,10 +1,8 @@
 # AI Office
 
-![Banner](https://raw.githubusercontent.com/ananmay-cs/ai-office/master/src/renderer/assets/banner.png)
-
 A desktop application for managing autonomous AI agents in a virtual office environment.
 
-## 🏢 Overview
+## Overview
 
 AI Office provides a visual 3D workspace where AI agents work at desks, collaborate on tasks, and take breaks. As the "CEO," you can assign work, monitor agent activity, and approve tasks before they're executed.
 
