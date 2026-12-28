@@ -1,0 +1,27 @@
+# Logs
+*.log
+dev.log
+electron.log
+electron-run.log
+vite.log
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+src/dist/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Electron
+.nuxt
+
+# misc
+nul
